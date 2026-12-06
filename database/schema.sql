@@ -22,16 +22,17 @@ CREATE TABLE IF NOT EXISTS pedido (
     cliente_id INT NOT NULL,
     status VARCHAR(50) NOT NULL,
     data_pedido DATE NOT NULL,
-    FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE CASCADE
+    FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE RESTRICT
 );
 
 CREATE TABLE IF NOT EXISTS item_pedido (
     pedido_id INT NOT NULL,
     kombuskini_id INT NOT NULL,
     quantidade INT NOT NULL,
+    preco_unitario DECIMAL(10,2) NOT NULL,
     PRIMARY KEY (pedido_id, kombuskini_id),
     FOREIGN KEY (pedido_id) REFERENCES pedido(id) ON DELETE CASCADE,
-    FOREIGN KEY (kombuskini_id) REFERENCES kombuskinis(id) ON DELETE CASCADE
+    FOREIGN KEY (kombuskini_id) REFERENCES kombuskinis(id) ON DELETE RESTRICT
 );
 
 CREATE TABLE IF NOT EXISTS estoque_kombuskini (

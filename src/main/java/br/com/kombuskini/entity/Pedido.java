@@ -31,6 +31,11 @@ public class Pedido {
 
     //Adicionar novo item ao pedido
     public void adicionarProduto(Kombuskini produto, int quantidade) {
+        adicionarProduto(produto, quantidade, produto.getPreco());
+    }
+
+    //Usado ao carregar do banco, com o preço gravado na venda
+    public void adicionarProduto(Kombuskini produto, int quantidade, double precoUnitario) {
         if (status != StatusPedido.RASCUNHO) {
             throw new IllegalStateException("Não é possível alterar itens de um pedido que não está em Rascunho.");
         }
@@ -40,7 +45,7 @@ public class Pedido {
                 return;
             }
         }
-        itens.add(new ItemPedido(produto, quantidade));
+        itens.add(new ItemPedido(produto, quantidade, precoUnitario));
     }
 
     //registra o pedido, usado pelo botão de Registrar Pedido

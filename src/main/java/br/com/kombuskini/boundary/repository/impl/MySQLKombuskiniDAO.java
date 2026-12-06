@@ -71,6 +71,8 @@ public class MySQLKombuskiniDAO implements KombuskiniDAO {
             if (affected == 0) {
                 throw new RuntimeException("Nenhum Kombuskini encontrado com o ID: " + id);
             }
+        } catch (SQLIntegrityConstraintViolationException e) {
+            throw new RuntimeException("Não é possível excluir o Kombuskini, pois ele está em pedidos.");
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao excluir Kombuskini: " + e.getMessage(), e);
         }

@@ -4,6 +4,8 @@
 
 - Bruno Calvacante de Lira
 - Gabriel Andrew Borges Gomes
+- Rafael Melo da Silva
+- Luiz Henrique Alvarenga
 
 ## Tema escolhido:
 

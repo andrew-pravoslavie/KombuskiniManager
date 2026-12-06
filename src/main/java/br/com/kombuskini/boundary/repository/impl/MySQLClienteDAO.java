@@ -7,6 +7,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -94,6 +95,8 @@ public class MySQLClienteDAO implements ClienteDAO {
                 throw new RuntimeException("Nenhum cliente encontrado com o ID informado");
             }
             return true;
+        } catch (SQLIntegrityConstraintViolationException e) {
+            throw new RuntimeException("Não é possível excluir o cliente, pois ele possui pedidos.");
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

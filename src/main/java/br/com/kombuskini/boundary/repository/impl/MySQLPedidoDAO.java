@@ -147,7 +147,7 @@ public class MySQLPedidoDAO implements PedidoDAO {
 
     @Override
     public void saveItem(int PedidoId, ItemPedido item) {
-        String sql = "INSERT INTO item_pedido (pedido_id, kombuskini_id, quantidade) VALUES (?, ?, ?) " +
+        String sql = "INSERT INTO item_pedido (pedido_id, kombuskini_id, quantidade, preco_unitario) VALUES (?, ?, ?, ?) " +
                      "ON DUPLICATE KEY UPDATE quantidade = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -155,7 +155,8 @@ public class MySQLPedidoDAO implements PedidoDAO {
             stmt.setInt(1, PedidoId);
             stmt.setLong(2, item.getKombuskini().getId());
             stmt.setInt(3, item.getQuantidade());
-            stmt.setInt(4, item.getQuantidade());
+            stmt.setDouble(4, item.getPrecoUnitario());
+            stmt.setInt(5, item.getQuantidade());
             stmt.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao salvar item do pedido: " + e.getMessage(), e);
@@ -170,10 +171,11 @@ public class MySQLPedidoDAO implements PedidoDAO {
                 while (rs.next()) {
                     int kombuskiniId = rs.getInt("kombuskini_id");
                     int quantidade = rs.getInt("quantidade");
+                    double precoUnitario = rs.getDouble("preco_unitario");
 
                     // Busca o kombuskini real no banco de dados
                     Kombuskini kombuskini = buscarKombuskini(conn, kombuskiniId);
-                    pedido.adicionarProduto(kombuskini, quantidade);
+                    pedido.adicionarProduto(kombuskini, quantidade, precoUnitario);
                 }
             }
         }

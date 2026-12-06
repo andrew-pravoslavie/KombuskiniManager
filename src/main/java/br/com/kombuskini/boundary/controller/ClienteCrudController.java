@@ -68,12 +68,14 @@ public class ClienteCrudController {
             }
 
             try {
-                selecionado.setNome(boundary.getTxtNome().getText());
-                selecionado.setTelefone(boundary.getTxtTelefone().getText());
-                selecionado.setInstagram(boundary.getTxtInstagram().getText());
-                selecionado.setEmail(boundary.getTxtEmail().getText());
-
-                clienteControl.editar(selecionado);
+                Cliente c = new Cliente(
+                        selecionado.getId(),
+                        boundary.getTxtNome().getText(),
+                        boundary.getTxtTelefone().getText(),
+                        boundary.getTxtInstagram().getText(),
+                        boundary.getTxtEmail().getText()
+                );
+                clienteControl.editar(c);
                 AlertHelper.showInfo("Sucesso", null, "Cliente atualizado com sucesso!");
                 boundary.limparCampos();
                 recarregarTabela();

@@ -18,15 +18,15 @@ BEGIN
         k.cor                          AS cor,
         COUNT(DISTINCT p.id)           AS pedidos,
         SUM(ip.quantidade)             AS quantidade,
-        k.preco                        AS preco_unitario,
-        SUM(ip.quantidade * k.preco)   AS total
+        ip.preco_unitario              AS preco_unitario,
+        SUM(ip.quantidade * ip.preco_unitario) AS total
     FROM pedido p
     JOIN clientes c     ON c.id = p.cliente_id
     JOIN item_pedido ip ON ip.pedido_id = p.id
     JOIN kombuskinis k  ON k.id = ip.kombuskini_id
     WHERE p.status IN ('ENVIADO', 'FINALIZADO')
       AND p.data_pedido BETWEEN p_data_inicio AND p_data_fim
-    GROUP BY c.id, c.nome, k.id, k.cor, k.preco
+    GROUP BY c.id, c.nome, k.id, k.cor, ip.preco_unitario
     ORDER BY c.nome, c.id, k.id;
 END $$
 

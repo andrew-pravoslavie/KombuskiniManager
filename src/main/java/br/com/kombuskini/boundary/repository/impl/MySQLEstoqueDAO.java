@@ -51,11 +51,11 @@ public class MySQLEstoqueDAO implements EstoqueDAO {
 
     @Override
     public void salvarSaida(int kombuskiniId, int quantidade) {
-        int atual = obterQuantidade(kombuskiniId);
-        if (atual < quantidade) {
-            throw new IllegalStateException("Quantidade insuficiente no estoque para realizar a saída.");
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            registrarSaida(conn, kombuskiniId, quantidade);
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao registrar saída do estoque: " + e.getMessage(), e);
         }
-        atualizarEstoque(kombuskiniId, atual - quantidade);
     }
 
     // Usa a conexão recebida e NÃO a fecha: quem chama controla a transação.
