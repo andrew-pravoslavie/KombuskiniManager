@@ -16,6 +16,14 @@ application {
     mainClass.set("br.com.kombuskini.Main")
 }
 
+// Inclui a pasta database no classpath: o programa lê o procedures.sql
+// na abertura para recriar as stored procedures (DatabaseSetup).
+sourceSets {
+    main {
+        resources.srcDir("database")
+    }
+}
+
 repositories {
     mavenCentral()
 }

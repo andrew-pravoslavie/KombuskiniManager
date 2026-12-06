@@ -1,28 +1,32 @@
 package br.com.kombuskini.entity;
 
+import java.sql.Date;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.time.LocalDate;
 
 public class Pedido {
     public enum StatusPedido {
         RASCUNHO,      // Pedido sendo montado
-        REGISTRADO,    // Pedido confirmado e fechado para edição
+        REGISTRADO,    // Pedido confirmado, fechado para edição e com estoque reservado
         ENVIADO,       // Pedido enviado ao cliente
-        FINALIZADO     // Pedido entregue e concluído (dado baixa)
+        FINALIZADO     // Pedido entregue e concluído
     }
 
     private int id;
     private Cliente cliente;
     private final List<ItemPedido> itens = new ArrayList<>();
     private StatusPedido status = StatusPedido.RASCUNHO;
+    private LocalDate dataPedido;
 
-    public Pedido(int id, Cliente cliente) {
+    public Pedido(int id, Cliente cliente, LocalDate data) {
         if (cliente == null) {
             throw new IllegalArgumentException("O cliente é obrigatório para abrir um pedido.");
         }
         this.id = id;
         this.cliente = cliente;
+        this.dataPedido = data;
     }
 
     //Adicionar novo item ao pedido
@@ -50,21 +54,7 @@ public class Pedido {
         this.status = StatusPedido.REGISTRADO;
     }
 
-    /**
-     * Libera o pedido deduzindo os produtos do estoque.
-     * Implementa: '2.5 Liberar Pedido com todos os produtos dele'
-     * Só é permitido em pedidos com status REGISTRADO.
-     */
-    public void liberarEstoque() {
-        if (status != StatusPedido.REGISTRADO) {
-            throw new IllegalStateException("Apenas pedidos no estado REGISTRADO podem ter o estoque liberado.");
-        }
-        for (ItemPedido item : itens) {
-            item.remover(item.getQuantidade());
-        }
-    }
-
-    /**
+    /*
      * Marca o pedido como enviado ao cliente.
      * Transição: REGISTRADO -> ENVIADO
      */
@@ -76,14 +66,30 @@ public class Pedido {
     }
 
     /**
-     * Finaliza o pedido como entregue e concluído (dar baixa).
+     * Finaliza o pedido como entregue e concluído.
      * Transição: ENVIADO -> FINALIZADO
      */
-    public void darBaixa() {
+    public void finalizar() {
         if (status != StatusPedido.ENVIADO) {
-            throw new IllegalStateException("Apenas pedidos ENVIADOS podem ser finalizados (dar baixa).");
+            throw new IllegalStateException("Apenas pedidos ENVIADOS podem ser finalizados.");
         }
         this.status = StatusPedido.FINALIZADO;
+    }
+
+    /*
+     * Só pedidos em RASCUNHO ou REGISTRADO podem ser excluídos.
+     */
+    public void verificarExclusao() {
+        if (status == StatusPedido.ENVIADO || status == StatusPedido.FINALIZADO) {
+            throw new IllegalStateException("Pedidos enviados ou finalizados não podem ser excluídos.");
+        }
+    }
+
+    /*
+     * Indica se o pedido já descontou (reservou) seus itens do estoque.
+     */
+    public boolean reservouEstoque() {
+        return status == StatusPedido.REGISTRADO;
     }
 
     /**
@@ -106,6 +112,8 @@ public class Pedido {
     public Cliente getCliente() {
         return cliente;
     }
+
+    public LocalDate getDataPedido() {return dataPedido;}
 
     public List<ItemPedido> getItens() {
         return Collections.unmodifiableList(itens);

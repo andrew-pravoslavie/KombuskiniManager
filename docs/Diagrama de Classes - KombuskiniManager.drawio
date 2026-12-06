@@ -1,0 +1,288 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Diagrama de Classes" id="classes">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="3000" pageHeight="3000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pkg0" value="Inicialização e utilitários" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;opacity=35;strokeColor=#999999;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="20" y="24" width="1870" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg1" value="boundary.controller — Telas (Boundary)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;opacity=35;strokeColor=#999999;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="20" y="338" width="1870" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg2" value="boundary.controller — Controladores de tela" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f3e6;opacity=35;strokeColor=#999999;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="20" y="632" width="1870" height="246" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg3" value="control — Camada de Controle" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;opacity=35;strokeColor=#999999;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="20" y="912" width="1870" height="263" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg4" value="boundary.repository — Interfaces DAO" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;opacity=35;strokeColor=#999999;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="20" y="1209" width="1870" height="277" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg5" value="boundary.repository.impl — Implementações MySQL" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f3e9f7;opacity=35;strokeColor=#999999;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="20" y="1520" width="1870" height="407" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg6" value="entity — Entidades (domínio)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;opacity=35;strokeColor=#999999;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="2010" y="24" width="980" height="1277" as="geometry" />
+        </mxCell>
+        <mxCell id="Cliente" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;Cliente&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- id: int&lt;br/&gt;- nome: String&lt;br/&gt;- telefone: String&lt;br/&gt;- instagram: String&lt;br/&gt;- email: String&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ Cliente(id, nome, telefone, instagram, email)&lt;br/&gt;+ validar(): void&lt;br/&gt;+ getters / setters (setters chamam validar)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2030" y="60" width="440" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="Kombuskini" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;Kombuskini&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- id: Long&lt;br/&gt;- cor: String&lt;br/&gt;- quantidadeNos: int&lt;br/&gt;- tipoDivisoes: String&lt;br/&gt;- quantidadeDivisoes: int&lt;br/&gt;- tipoCruz: String&lt;br/&gt;- hasTassel: boolean&lt;br/&gt;- preco: double&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ Kombuskini(id, cor, quantidadeNos, tipoDivisoes,&lt;br/&gt;      quantidadeDivisoes, tipoCruz, hasTassel, preco)&lt;br/&gt;+ getters / setters&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2530" y="60" width="440" height="241" as="geometry" />
+        </mxCell>
+        <mxCell id="Pedido" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;Pedido&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- id: int&lt;br/&gt;- cliente: Cliente&lt;br/&gt;- itens: List&amp;lt;ItemPedido&amp;gt;&lt;br/&gt;- status: StatusPedido&lt;br/&gt;- dataPedido: LocalDate&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ Pedido(id: int, cliente: Cliente, data: LocalDate)&lt;br/&gt;+ adicionarProduto(produto: Kombuskini, quantidade: int): void&lt;br/&gt;+ registrar(): void&lt;br/&gt;+ enviar(): void&lt;br/&gt;+ finalizar(): void&lt;br/&gt;+ verificarExclusao(): void&lt;br/&gt;+ reservouEstoque(): boolean&lt;br/&gt;+ getValorTotal(): double&lt;br/&gt;+ getItens(): List&amp;lt;ItemPedido&amp;gt;&lt;br/&gt;+ getStatus(): StatusPedido&lt;br/&gt;+ setStatus(status: StatusPedido): void&lt;br/&gt;+ getId / setId / getCliente / getDataPedido&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2030" y="391" width="440" height="343" as="geometry" />
+        </mxCell>
+        <mxCell id="StatusPedido" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«enumeration»&lt;/i&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;StatusPedido&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;RASCUNHO&lt;br/&gt;REGISTRADO&lt;br/&gt;ENVIADO&lt;br/&gt;FINALIZADO&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&amp;nbsp;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2530" y="391" width="440" height="153" as="geometry" />
+        </mxCell>
+        <mxCell id="ItemPedido" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;ItemPedido&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- kombuskini: Kombuskini&lt;br/&gt;- quantidade: int&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ ItemPedido(kombuskini: Kombuskini, quantidade: int)&lt;br/&gt;+ adicionar(n: int): void&lt;br/&gt;+ remover(n: int): void&lt;br/&gt;+ getPrecoTotal(): double&lt;br/&gt;+ getKombuskini(): Kombuskini&lt;br/&gt;+ getQuantidade(): int&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2030" y="824" width="440" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="ItemEstoque" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;ItemEstoque&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- kombuskini: Kombuskini&lt;br/&gt;- quantidade: int&lt;br/&gt;- dataVenda: LocalDate&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ ItemEstoque(kombuskini, quantidade, dataVenda)&lt;br/&gt;+ getKombuskini(): Kombuskini&lt;br/&gt;+ getQuantidade(): int&lt;br/&gt;+ setQuantidade(quantidade: int): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2530" y="824" width="440" height="173" as="geometry" />
+        </mxCell>
+        <mxCell id="Estoque" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;Estoque&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- id: int&lt;br/&gt;- kombuskini: List&amp;lt;Kombuskini&amp;gt;&lt;br/&gt;- quantidadeAtual: int&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ Estoque(id, kombuskini, quantidadeAtual)&lt;br/&gt;+ registrarEntrada(qtd: int): void&lt;br/&gt;+ registrarSaida(qtd: int): void&lt;br/&gt;+ getters / setters&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2030" y="1104" width="440" height="173" as="geometry" />
+        </mxCell>
+        <mxCell id="ClienteControl" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;ClienteControl&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- clienteDAO: ClienteDAO&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ cadastrar(cliente: Cliente): Cliente&lt;br/&gt;+ editar(cliente: Cliente): void&lt;br/&gt;+ excluir(id: int): void&lt;br/&gt;+ pesquisarPorNome(nome: String): List&amp;lt;Cliente&amp;gt;&lt;br/&gt;+ pesquisarPorInstagram(instagram: String): List&amp;lt;Cliente&amp;gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="948" width="420" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="EstoqueControl" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;EstoqueControl&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- estoqueDAO: EstoqueDAO&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ registrarEntrada(kombuskiniId: Long, quantidade: int): void&lt;br/&gt;+ registrarSaida(kombuskiniId: Long, quantidade: int): void&lt;br/&gt;+ obterQuantidade(kombuskiniId: Long): int&lt;br/&gt;+ obterEstoqueGeral(kombuskinis: List&amp;lt;Kombuskini&amp;gt;): Estoque&lt;br/&gt;+ obterItensEstoque(kombuskinis: List&amp;lt;Kombuskini&amp;gt;): List&amp;lt;ItemEstoque&amp;gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="980" y="948" width="420" height="173" as="geometry" />
+        </mxCell>
+        <mxCell id="VendaControl" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;VendaControl&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- pedidoDAO: PedidoDAO&lt;br/&gt;- estoqueDAO: EstoqueDAO&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ abrirPedido(cliente: Cliente): Pedido&lt;br/&gt;+ adicionarItem(pedido: Pedido, kombuskini: Kombuskini, quantidade: int): void&lt;br/&gt;+ registrarPedido(pedido: Pedido): void&lt;br/&gt;+ excluirPedido(pedido: Pedido): boolean&lt;br/&gt;+ enviarPedido(pedido: Pedido): void&lt;br/&gt;+ finalizarPedido(pedido: Pedido): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="948" width="420" height="207" as="geometry" />
+        </mxCell>
+        <mxCell id="ClienteDAO" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«interface»&lt;/i&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;ClienteDAO&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&amp;nbsp;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ cadastrar(cliente: Cliente): Cliente&lt;br/&gt;+ pesquisarPorNome(nome: String): List&amp;lt;Cliente&amp;gt;&lt;br/&gt;+ atualizar(cliente: Cliente): boolean&lt;br/&gt;+ apagar(id: int): boolean&lt;br/&gt;+ pesquisarPorInstagram(instagram: String): List&amp;lt;Cliente&amp;gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1245" width="420" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="KombuskiniDAO" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«interface»&lt;/i&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;KombuskiniDAO&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&amp;nbsp;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ save(kombuskini: Kombuskini): Kombuskini&lt;br/&gt;+ update(kombuskini: Kombuskini): void&lt;br/&gt;+ delete(id: int): void&lt;br/&gt;+ findById(id: int): Optional&amp;lt;Kombuskini&amp;gt;&lt;br/&gt;+ findAll(): List&amp;lt;Kombuskini&amp;gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="510" y="1245" width="420" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="EstoqueDAO" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«interface»&lt;/i&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;EstoqueDAO&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&amp;nbsp;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ salvarEntrada(kombuskiniId: int, quantidade: int): void&lt;br/&gt;+ salvarSaida(kombuskiniId: int, quantidade: int): void&lt;br/&gt;+ obterQuantidade(kombuskiniId: int): int&lt;br/&gt;+ atualizarEstoque(kombuskiniId: int, quantidade: int): void&lt;br/&gt;+ registrarSaida(conn: Connection, kombuskiniId: int, quantidade: int): void&lt;br/&gt;+ registrarEntrada(conn: Connection, kombuskiniId: int, quantidade: int): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="980" y="1245" width="420" height="221" as="geometry" />
+        </mxCell>
+        <mxCell id="PedidoDAO" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«interface»&lt;/i&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;PedidoDAO&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&amp;nbsp;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ save(pedido: Pedido): Pedido&lt;br/&gt;+ update(pedido: Pedido): void&lt;br/&gt;+ update(conn: Connection, pedido: Pedido): void&lt;br/&gt;+ delete(id: int): void&lt;br/&gt;+ delete(conn: Connection, id: int): void&lt;br/&gt;+ findBy(id: int): Optional&amp;lt;Pedido&amp;gt;&lt;br/&gt;+ findAll(): List&amp;lt;Pedido&amp;gt;&lt;br/&gt;+ saveItem(pedidoId: int, item: ItemPedido): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="1245" width="420" height="221" as="geometry" />
+        </mxCell>
+        <mxCell id="MySQLClienteDAO" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;MySQLClienteDAO&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&amp;nbsp;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;(implementa todos os métodos de ClienteDAO)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f3e9f7;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1556" width="420" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="MySQLKombuskiniDAO" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;MySQLKombuskiniDAO&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&amp;nbsp;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;(implementa todos os métodos de KombuskiniDAO)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f3e9f7;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="510" y="1556" width="420" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="MySQLEstoqueDAO" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;MySQLEstoqueDAO&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&amp;nbsp;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;(implementa todos os métodos de EstoqueDAO)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f3e9f7;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="980" y="1556" width="420" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="MySQLPedidoDAO" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;MySQLPedidoDAO&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&amp;nbsp;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;(implementa todos os métodos de PedidoDAO)&lt;br/&gt;- carregarItens(conn, pedido): void&lt;br/&gt;- buscarCliente(conn, id: int): Cliente&lt;br/&gt;- buscarKombuskini(conn, id: int): Kombuskini&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f3e9f7;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="1556" width="420" height="139" as="geometry" />
+        </mxCell>
+        <mxCell id="DatabaseConnection" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;DatabaseConnection&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- connection: Connection {static}&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- DatabaseConnection()&lt;br/&gt;+ getConnection(): Connection {static}&lt;br/&gt;+ closeConnection(): void {static}&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f3e9f7;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="745" y="1785" width="420" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="ClienteBoundary" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«extends BorderPane»&lt;/i&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;ClienteBoundary&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- tblClientes: TableView&amp;lt;Cliente&amp;gt;&lt;br/&gt;- campos e botões JavaFX&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ limparCampos(): void&lt;br/&gt;+ preencherCampos(c: Cliente): void&lt;br/&gt;+ getters dos componentes&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="374" width="420" height="153" as="geometry" />
+        </mxCell>
+        <mxCell id="KombuskiniBoundary" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«extends BorderPane»&lt;/i&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;KombuskiniBoundary&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- tblKombuskinis: TableView&amp;lt;Kombuskini&amp;gt;&lt;br/&gt;- campos e botões JavaFX&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ limparCampos(): void&lt;br/&gt;+ preencherCampos(k: Kombuskini): void&lt;br/&gt;+ getters dos componentes&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="510" y="374" width="420" height="153" as="geometry" />
+        </mxCell>
+        <mxCell id="EstoqueBoundary" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«extends BorderPane»&lt;/i&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;EstoqueBoundary&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- tblItens: TableView&amp;lt;ItemEstoque&amp;gt;&lt;br/&gt;- cmbKombuskini: ComboBox&amp;lt;Kombuskini&amp;gt;&lt;br/&gt;- campos e botões JavaFX&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ limparCampos(): void&lt;br/&gt;+ preencherCampos(item: ItemEstoque): void&lt;br/&gt;+ getters dos componentes&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="980" y="374" width="420" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="VendaBoundary" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«extends BorderPane»&lt;/i&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;VendaBoundary&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- tblPedidos: TableView&amp;lt;Pedido&amp;gt;&lt;br/&gt;- tblItens: TableView&amp;lt;ItemPedido&amp;gt;&lt;br/&gt;- cmbClienteNovo: ComboBox&amp;lt;Cliente&amp;gt;&lt;br/&gt;- cmbProduto: ComboBox&amp;lt;Kombuskini&amp;gt;&lt;br/&gt;- campos e botões JavaFX&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ limparDetalhes(): void&lt;br/&gt;+ preencherDetalhes(pedido: Pedido): void&lt;br/&gt;+ getters dos componentes&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="374" width="420" height="204" as="geometry" />
+        </mxCell>
+        <mxCell id="ClienteCrudController" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;ClienteCrudController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- clienteControl: ClienteControl&lt;br/&gt;- boundary: ClienteBoundary&lt;br/&gt;- observableList: ObservableList&amp;lt;Cliente&amp;gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ getView(): Parent&lt;br/&gt;- configurarEventos(): void&lt;br/&gt;+ recarregarTabela(): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#e8f3e6;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="668" width="420" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="ProdutoCrudController" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;ProdutoCrudController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- kombuskiniDAO: KombuskiniDAO&lt;br/&gt;- boundary: KombuskiniBoundary&lt;br/&gt;- observableList: ObservableList&amp;lt;Kombuskini&amp;gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ getView(): Parent&lt;br/&gt;- configurarEventos(): void&lt;br/&gt;- extrairCampos(id: Long): Kombuskini&lt;br/&gt;+ recarregarTabela(): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#e8f3e6;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="510" y="668" width="420" height="173" as="geometry" />
+        </mxCell>
+        <mxCell id="EstoqueController" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;EstoqueController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- estoqueControl: EstoqueControl&lt;br/&gt;- kombuskiniDAO: KombuskiniDAO&lt;br/&gt;- boundary: EstoqueBoundary&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ getView(): Parent&lt;br/&gt;- configurarEventos(): void&lt;br/&gt;+ recarregarDados(): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#e8f3e6;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="980" y="668" width="420" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="VendaController" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;VendaController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- vendaControl: VendaControl&lt;br/&gt;- clienteDAO: ClienteDAO&lt;br/&gt;- kombuskiniDAO: KombuskiniDAO&lt;br/&gt;- pedidoDAO: PedidoDAO&lt;br/&gt;- boundary: VendaBoundary&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ getView(): Parent&lt;br/&gt;- configurarEventos(): void&lt;br/&gt;+ recarregarDados(): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#e8f3e6;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="668" width="420" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="MainController" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;MainController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- rootLayout: BorderPane&lt;br/&gt;- clienteCrudController: ClienteCrudController&lt;br/&gt;- produtoCrudController: ProdutoCrudController&lt;br/&gt;- estoqueController: EstoqueController&lt;br/&gt;- vendaController: VendaController&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ getView(): Parent&lt;br/&gt;- mostrarClientes(): void&lt;br/&gt;- mostrarProdutos(): void&lt;br/&gt;- mostrarVendas(): void&lt;br/&gt;- mostrarEstoque(): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#e8f3e6;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="510" y="60" width="420" height="224" as="geometry" />
+        </mxCell>
+        <mxCell id="Main" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«extends Application»&lt;/i&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;Main&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&amp;nbsp;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ start(primaryStage: Stage): void&lt;br/&gt;+ main(args: String[]): void {static}&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="420" height="119" as="geometry" />
+        </mxCell>
+        <mxCell id="AlertHelper" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;AlertHelper&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&amp;nbsp;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ showInfo(title, header, content): void {static}&lt;br/&gt;+ showError(title, header, content): void {static}&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="980" y="60" width="420" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="DbInitializer" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;DbInitializer&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;&amp;nbsp;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ main(args: String[]): void {static}&lt;br/&gt;- atualizarEnv(rootPassword: String): void {static}&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="60" width="420" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="faltaKombuskiniControl" value="&lt;b&gt;KombuskiniControl&lt;/b&gt;&lt;br/&gt;&lt;i&gt;(não existe — criar na fase 2)&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=none;strokeColor=#b85450;fontColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="510" y="948" width="420" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="«cria»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;dashed=1;" edge="1" parent="1" source="Main" target="MainController">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="MainController" target="ClienteCrudController">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="MainController" target="ProdutoCrudController">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="MainController" target="EstoqueController">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="MainController" target="VendaController">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;startArrow=diamondThin;startFill=1;startSize=16;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="ClienteCrudController" target="ClienteBoundary">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;startArrow=diamondThin;startFill=1;startSize=16;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="ProdutoCrudController" target="KombuskiniBoundary">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;startArrow=diamondThin;startFill=1;startSize=16;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="EstoqueController" target="EstoqueBoundary">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;startArrow=diamondThin;startFill=1;startSize=16;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="VendaController" target="VendaBoundary">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="ClienteCrudController" target="ClienteControl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="EstoqueController" target="EstoqueControl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="VendaController" target="VendaControl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="acesso direto ao DAO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;strokeColor=#d6336c;strokeWidth=2;fontColor=#d6336c;" edge="1" parent="1" source="ProdutoCrudController" target="KombuskiniDAO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="acesso direto ao DAO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;strokeColor=#d6336c;strokeWidth=2;fontColor=#d6336c;" edge="1" parent="1" source="EstoqueController" target="KombuskiniDAO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="acesso direto ao DAO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;strokeColor=#d6336c;strokeWidth=2;fontColor=#d6336c;" edge="1" parent="1" source="VendaController" target="ClienteDAO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="acesso direto ao DAO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;strokeColor=#d6336c;strokeWidth=2;fontColor=#d6336c;" edge="1" parent="1" source="VendaController" target="KombuskiniDAO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="acesso direto ao DAO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;strokeColor=#d6336c;strokeWidth=2;fontColor=#d6336c;" edge="1" parent="1" source="VendaController" target="PedidoDAO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="ClienteControl" target="ClienteDAO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="EstoqueControl" target="EstoqueDAO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="VendaControl" target="PedidoDAO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="VendaControl" target="EstoqueDAO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" value="abre a transação" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;dashed=1;strokeColor=#d79b00;strokeWidth=2;fontColor=#d79b00;" edge="1" parent="1" source="VendaControl" target="DatabaseConnection">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=block;endFill=0;endSize=14;dashed=1;" edge="1" parent="1" source="MySQLClienteDAO" target="ClienteDAO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;dashed=1;" edge="1" parent="1" source="MySQLClienteDAO" target="DatabaseConnection">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=block;endFill=0;endSize=14;dashed=1;" edge="1" parent="1" source="MySQLKombuskiniDAO" target="KombuskiniDAO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;dashed=1;" edge="1" parent="1" source="MySQLKombuskiniDAO" target="DatabaseConnection">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=block;endFill=0;endSize=14;dashed=1;" edge="1" parent="1" source="MySQLEstoqueDAO" target="EstoqueDAO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e28" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;dashed=1;" edge="1" parent="1" source="MySQLEstoqueDAO" target="DatabaseConnection">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=block;endFill=0;endSize=14;dashed=1;" edge="1" parent="1" source="MySQLPedidoDAO" target="PedidoDAO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e30" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;dashed=1;" edge="1" parent="1" source="MySQLPedidoDAO" target="DatabaseConnection">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="Pedido" target="Cliente">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e32" value="0..*" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" connectable="0" parent="e31">
+          <mxGeometry x="-0.85" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e33" value="1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" connectable="0" parent="e31">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;startArrow=diamondThin;startFill=1;startSize=16;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="Pedido" target="ItemPedido">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e35" value="1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" connectable="0" parent="e34">
+          <mxGeometry x="-0.85" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e36" value="1..*" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" connectable="0" parent="e34">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e37" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="Pedido" target="StatusPedido">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e38" value="1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" connectable="0" parent="e37">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e39" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="ItemPedido" target="Kombuskini">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e40" value="0..*" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" connectable="0" parent="e39">
+          <mxGeometry x="-0.85" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e41" value="1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" connectable="0" parent="e39">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e42" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="ItemEstoque" target="Kombuskini">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e43" value="0..*" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" connectable="0" parent="e42">
+          <mxGeometry x="-0.85" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e44" value="1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" connectable="0" parent="e42">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e45" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1" source="Estoque" target="Kombuskini">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e46" value="0..*" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" connectable="0" parent="e45">
+          <mxGeometry x="0.85" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legenda" value="&lt;b&gt;Legenda&lt;/b&gt;&lt;br/&gt;Seta cheia aberta: associação (atributo)&lt;br/&gt;Losango cheio: composição&lt;br/&gt;Tracejada com triângulo vazio: implementa interface&lt;br/&gt;Tracejada com seta aberta: dependência (usa / cria)&lt;br/&gt;&lt;font color='#d6336c'&gt;&lt;b&gt;Vermelho:&lt;/b&gt; Controller acessando DAO direto — corrigir na fase 2&lt;/font&gt;&lt;br/&gt;&lt;font color='#d79b00'&gt;&lt;b&gt;Laranja:&lt;/b&gt; Control conhecendo a implementação MySQL — isolar na fase 4&lt;/font&gt;&lt;br/&gt;&lt;i&gt;Dependências Control → Entity omitidas para não poluir o diagrama.&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="2030" y="1387" width="940" height="160" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

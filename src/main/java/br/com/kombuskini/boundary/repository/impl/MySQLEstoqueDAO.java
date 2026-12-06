@@ -57,4 +57,33 @@ public class MySQLEstoqueDAO implements EstoqueDAO {
         }
         atualizarEstoque(kombuskiniId, atual - quantidade);
     }
+
+    // Usa a conexão recebida e NÃO a fecha: quem chama controla a transação.
+    @Override
+    public void registrarSaida(Connection conn, int kombuskiniId, int quantidade) throws SQLException {
+        String sql = "UPDATE estoque_kombuskini SET quantidade = quantidade - ? " +
+                "WHERE kombuskini_id = ? AND quantidade >= ?";
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, quantidade);
+            stmt.setInt(2, kombuskiniId);
+            stmt.setInt(3, quantidade);
+            if (stmt.executeUpdate() == 0) {
+                throw new IllegalStateException("Estoque insuficiente para o Kombuskini ID " + kombuskiniId);
+            }
+        }
+    }
+
+    // Usa a conexão recebida e NÃO a fecha: quem chama controla a transação.
+    @Override
+    public void registrarEntrada(Connection conn, int kombuskiniId, int quantidade) throws SQLException {
+        String sql = "INSERT INTO estoque_kombuskini (kombuskini_id, quantidade) VALUES (?, ?) " +
+                "ON DUPLICATE KEY UPDATE quantidade = quantidade + ?";
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, kombuskiniId);
+            stmt.setInt(2, quantidade);
+            stmt.setInt(3, quantidade);
+            stmt.executeUpdate();
+        }
+    }
+
 }

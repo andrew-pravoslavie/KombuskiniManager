@@ -21,6 +21,7 @@ services:
     volumes:
       - kombuskini_mysql_data:/var/lib/mysql
       - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/procedures.sql:/docker-entrypoint-initdb.d/02-procedures.sql:ro
 
 volumes:
   kombuskini_mysql_data:

@@ -7,13 +7,19 @@ import br.com.kombuskini.entity.Pedido;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleLongProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.util.StringConverter;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 public class VendaBoundary extends BorderPane {
+
+    private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     // Lista de Pedidos (Esquerda)
     private final TableView<Pedido> tblPedidos = new TableView<>();
@@ -24,16 +30,18 @@ public class VendaBoundary extends BorderPane {
     private final TextField txtPedidoId = new TextField();
     private final TextField txtClienteNome = new TextField();
     private final TextField txtStatus = new TextField();
+    private final TextField txtDataPedido = new TextField();
     private final ComboBox<Kombuskini> cmbProduto = new ComboBox<>();
     private final TextField txtQuantidade = new TextField();
     private final TableView<ItemPedido> tblItens = new TableView<>();
     private final Label lblValorTotal = new Label("Total: R$ 0.00");
 
     private final Button btnAdicionarItem = new Button("Adicionar Item");
-    private final Button btnRegistrar = new Button("Confirmar Pedido (Registrar)");
-    private final Button btnEnviar = new Button("Liberar Estoque (Enviar)");
+    private final Button btnRegistrar = new Button("Registrar Pedido (Reserva Estoque)");
+    private final Button btnEnviar = new Button("Enviar Pedido");
     private final Button btnFinalizar = new Button("Concluir Pedido (Finalizar)");
     private final Button btnExcluirPedido = new Button("Excluir Pedido");
+    private final Button btnRelatorio = new Button("Relatório de Vendas");
 
     public VendaBoundary() {
         setPadding(new Insets(15));
@@ -62,7 +70,18 @@ public class VendaBoundary extends BorderPane {
         colPedStatus.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus().name()));
         colPedStatus.setSortable(true);
 
-        tblPedidos.getColumns().addAll(colPedId, colPedCliente, colPedStatus);
+        TableColumn<Pedido, LocalDate> colPedData = new TableColumn<>("Data");
+        colPedData.setCellValueFactory(data -> new SimpleObjectProperty<>(data.getValue().getDataPedido()));
+        colPedData.setCellFactory(col -> new TableCell<>() {
+            @Override
+            protected void updateItem(LocalDate data, boolean vazio) {
+                super.updateItem(data, vazio);
+                setText(vazio || data == null ? null : data.format(FORMATO_DATA));
+            }
+        });
+        colPedData.setSortable(true);
+
+        tblPedidos.getColumns().addAll(colPedId, colPedData, colPedCliente, colPedStatus);
 
         // Formulário para abrir pedido
         VBox formNovoPedido = new VBox(5);
@@ -82,7 +101,8 @@ public class VendaBoundary extends BorderPane {
         btnNovoPedido.setMaxWidth(Double.MAX_VALUE);
         formNovoPedido.getChildren().addAll(new Label("Novo Pedido para:"), cmbClienteNovo, btnNovoPedido);
 
-        esquerda.getChildren().addAll(lblPedidos, tblPedidos, formNovoPedido);
+        btnRelatorio.setMaxWidth(Double.MAX_VALUE);
+        esquerda.getChildren().addAll(lblPedidos, tblPedidos, formNovoPedido, new Separator(), btnRelatorio);
         VBox.setVgrow(tblPedidos, Priority.ALWAYS);
 
         // ================= DIREITA (Detalhes do Pedido Selecionado) =================
@@ -95,6 +115,7 @@ public class VendaBoundary extends BorderPane {
         txtPedidoId.setDisable(true);
         txtClienteNome.setDisable(true);
         txtStatus.setDisable(true);
+        txtDataPedido.setDisable(true);
 
         // ComboBox de produto
         cmbProduto.setPromptText("Selecione o Kombuskini...");
@@ -121,6 +142,8 @@ public class VendaBoundary extends BorderPane {
         gridCampos.add(txtClienteNome, 1, 1);
         gridCampos.add(new Label("Status:"), 0, 2);
         gridCampos.add(txtStatus, 1, 2);
+        gridCampos.add(new Label("Data:"), 0, 3);
+        gridCampos.add(txtDataPedido, 1, 3);
 
         ColumnConstraints c1 = new ColumnConstraints();
         c1.setPrefWidth(80);
@@ -233,10 +256,15 @@ public class VendaBoundary extends BorderPane {
         return btnExcluirPedido;
     }
 
+    public Button getBtnRelatorio() {
+        return btnRelatorio;
+    }
+
     public void limparDetalhes() {
         txtPedidoId.clear();
         txtClienteNome.clear();
         txtStatus.clear();
+        txtDataPedido.clear();
         cmbProduto.getSelectionModel().clearSelection();
         txtQuantidade.clear();
         tblItens.getItems().clear();
@@ -248,6 +276,7 @@ public class VendaBoundary extends BorderPane {
             txtPedidoId.setText(String.valueOf(pedido.getId()));
             txtClienteNome.setText(pedido.getCliente().getNome());
             txtStatus.setText(pedido.getStatus().name());
+            txtDataPedido.setText(pedido.getDataPedido() != null ? pedido.getDataPedido().format(FORMATO_DATA) : "");
             tblItens.getItems().setAll(pedido.getItens());
             lblValorTotal.setText(String.format("Total: R$ %.2f", pedido.getValorTotal()));
         }

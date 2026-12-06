@@ -3,7 +3,6 @@ package br.com.kombuskini.boundary.controller;
 import br.com.kombuskini.boundary.repository.ClienteDAO;
 import br.com.kombuskini.boundary.repository.KombuskiniDAO;
 import br.com.kombuskini.boundary.repository.PedidoDAO;
-import br.com.kombuskini.control.EstoqueControl;
 import br.com.kombuskini.control.VendaControl;
 import br.com.kombuskini.entity.Cliente;
 import br.com.kombuskini.entity.Kombuskini;
@@ -23,19 +22,19 @@ public class VendaController {
     private final ClienteDAO clienteDAO;
     private final KombuskiniDAO kombuskiniDAO;
     private final PedidoDAO pedidoDAO;
-    private final EstoqueControl estoqueControl;
 
+    private final RelatorioController relatorioController;
     private final VendaBoundary boundary;
     private final ObservableList<Pedido> observablePedidos = FXCollections.observableArrayList();
     private final ObservableList<Cliente> observableClientes = FXCollections.observableArrayList();
     private final ObservableList<Kombuskini> observableKombuskinis = FXCollections.observableArrayList();
 
-    public VendaController(VendaControl vendaControl, ClienteDAO clienteDAO, KombuskiniDAO kombuskiniDAO, PedidoDAO pedidoDAO, EstoqueControl estoqueControl) {
+    public VendaController(VendaControl vendaControl, ClienteDAO clienteDAO, KombuskiniDAO kombuskiniDAO, PedidoDAO pedidoDAO, RelatorioController relatorioController) {
         this.vendaControl = vendaControl;
         this.clienteDAO = clienteDAO;
         this.kombuskiniDAO = kombuskiniDAO;
         this.pedidoDAO = pedidoDAO;
-        this.estoqueControl = estoqueControl;
+        this.relatorioController = relatorioController;
         this.boundary = new VendaBoundary();
 
         // Vincular coleções
@@ -144,15 +143,15 @@ public class VendaController {
             try {
                 Pedido completo = pedidoDAO.findBy(selecionado.getId()).orElse(selecionado);
                 vendaControl.registrarPedido(completo);
-                AlertHelper.showInfo("Sucesso", null, "Pedido registrado com sucesso!");
+                AlertHelper.showInfo("Sucesso", null, "Pedido registrado e estoque reservado!");
                 recarregarDados();
                 boundary.getTblPedidos().getSelectionModel().select(completo);
             } catch (Exception ex) {
-                AlertHelper.showError("Erro", "Erro ao registrar pedido", ex.getMessage());
+                AlertHelper.showError("Erro", "Erro ao registrar pedido (estoque não foi alterado)", ex.getMessage());
             }
         });
 
-        // Botão Liberar Estoque (Enviar)
+        // Botão Enviar Pedido
         boundary.getBtnEnviar().setOnAction(e -> {
             Pedido selecionado = boundary.getTblPedidos().getSelectionModel().getSelectedItem();
             if (selecionado == null) {
@@ -162,16 +161,12 @@ public class VendaController {
 
             try {
                 Pedido completo = pedidoDAO.findBy(selecionado.getId()).orElse(selecionado);
-                
-                // Realiza a baixa do estoque (saída) e envia o pedido
-                vendaControl.liberarEstoquePedido(completo, estoqueControl);
                 vendaControl.enviarPedido(completo);
-                
-                AlertHelper.showInfo("Sucesso", null, "Estoque liberado e pedido enviado!");
+                AlertHelper.showInfo("Sucesso", null, "Pedido enviado!");
                 recarregarDados();
                 boundary.getTblPedidos().getSelectionModel().select(completo);
             } catch (Exception ex) {
-                AlertHelper.showError("Erro", "Erro ao processar envio/baixa de estoque", ex.getMessage());
+                AlertHelper.showError("Erro", "Erro ao enviar pedido", ex.getMessage());
             }
         });
 
@@ -194,6 +189,10 @@ public class VendaController {
             }
         });
 
+        // Botão Relatório de Vendas: abre a janela do relatório
+        boundary.getBtnRelatorio().setOnAction(e ->
+                relatorioController.abrir(boundary.getScene().getWindow()));
+
         // Botão Excluir Pedido
         boundary.getBtnExcluirPedido().setOnAction(e -> {
             Pedido selecionado = boundary.getTblPedidos().getSelectionModel().getSelectedItem();
@@ -203,8 +202,11 @@ public class VendaController {
             }
 
             try {
-                pedidoDAO.delete(selecionado.getId());
-                AlertHelper.showInfo("Sucesso", null, "Pedido excluído!");
+                Pedido completo = pedidoDAO.findBy(selecionado.getId()).orElse(selecionado);
+                boolean devolveuEstoque = vendaControl.excluirPedido(completo);
+                AlertHelper.showInfo("Sucesso", null, devolveuEstoque
+                        ? "Pedido excluído e itens devolvidos ao estoque!"
+                        : "Pedido excluído!");
                 boundary.limparDetalhes();
                 recarregarDados();
             } catch (Exception ex) {

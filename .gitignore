@@ -38,3 +38,5 @@ bin/
 # OS (Mac / Windows)
 .DS_Store
 Thumbs.db
+# Credenciais locais do banco (nunca versionar)
+.env

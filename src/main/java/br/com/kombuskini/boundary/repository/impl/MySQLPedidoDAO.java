@@ -7,6 +7,7 @@ import br.com.kombuskini.entity.Kombuskini;
 import br.com.kombuskini.entity.Pedido;
 
 import java.sql.*;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -15,12 +16,13 @@ public class MySQLPedidoDAO implements PedidoDAO {
 
     @Override
     public Pedido save(Pedido pedido) {
-        String sql = "INSERT INTO pedido (cliente_id, status) VALUES (?, ?)";
+        String sql = "INSERT INTO pedido (cliente_id, status, data_pedido) VALUES (?, ?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             stmt.setInt(1, pedido.getCliente().getId());
             stmt.setString(2, pedido.getStatus().name());
+            stmt.setObject(3, pedido.getDataPedido());
             stmt.executeUpdate();
 
             try (ResultSet rs = stmt.getGeneratedKeys()) {
@@ -42,29 +44,44 @@ public class MySQLPedidoDAO implements PedidoDAO {
 
     @Override
     public void update(Pedido pedido) {
-        String sql = "UPDATE pedido SET cliente_id = ?, status = ? WHERE id = ?";
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            stmt.setInt(1, pedido.getCliente().getId());
-            stmt.setString(2, pedido.getStatus().name());
-            stmt.setInt(3, pedido.getId());
-            stmt.executeUpdate();
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            update(conn, pedido);
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao atualizar pedido: " + e.getMessage(), e);
         }
     }
 
+    // Usa a conexão recebida e NÃO a fecha: quem chama controla a transação.
+    @Override
+    public void update(Connection conn, Pedido pedido) throws SQLException {
+        String sql = "UPDATE pedido SET cliente_id = ?, status = ?, data_pedido = ? WHERE id = ?";
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, pedido.getCliente().getId());
+            stmt.setString(2, pedido.getStatus().name());
+            stmt.setObject(3, pedido.getDataPedido());
+            stmt.setInt(4, pedido.getId());
+            stmt.executeUpdate();
+        }
+    }
+
     @Override
     public void delete(int id) {
-        String sql = "DELETE FROM pedido WHERE id = ?";
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            stmt.setInt(1, id);
-            stmt.executeUpdate();
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            delete(conn, id);
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao deletar pedido: " + e.getMessage(), e);
+        }
+    }
+
+    // Usa a conexão recebida e NÃO a fecha. Os itens saem junto (ON DELETE CASCADE).
+    @Override
+    public void delete(Connection conn, int id) throws SQLException {
+        String sql = "DELETE FROM pedido WHERE id = ?";
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            if (stmt.executeUpdate() == 0) {
+                throw new IllegalStateException("Nenhum pedido encontrado com o ID " + id);
+            }
         }
     }
 
@@ -79,10 +96,11 @@ public class MySQLPedidoDAO implements PedidoDAO {
                 if (rs.next()) {
                     int clienteId = rs.getInt("cliente_id");
                     String statusStr = rs.getString("status");
+                    LocalDate data = rs.getDate("data_pedido").toLocalDate();
 
                     // Busca o cliente real no banco de dados
                     Cliente cliente = buscarCliente(conn, clienteId);
-                    Pedido pedido = new Pedido(id, cliente);
+                    Pedido pedido = new Pedido(id, cliente, data);
 
                     // Carregar itens do pedido enquanto o status temporário é RASCUNHO
                     carregarItens(conn, pedido);
@@ -111,9 +129,10 @@ public class MySQLPedidoDAO implements PedidoDAO {
                 int id = rs.getInt("id");
                 int clienteId = rs.getInt("cliente_id");
                 String statusStr = rs.getString("status");
+                LocalDate data = rs.getDate("data_pedido").toLocalDate();
 
                 Cliente cliente = buscarCliente(conn, clienteId);
-                Pedido pedido = new Pedido(id, cliente);
+                Pedido pedido = new Pedido(id, cliente, data);
 
                 carregarItens(conn, pedido);
 
