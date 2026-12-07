@@ -3,8 +3,9 @@ package br.com.kombuskini.entity;
 public class ItemPedido {
     private final Kombuskini kombuskini;
     private int quantidade;
+    private final double precoUnitario;
 
-    public ItemPedido(Kombuskini kombuskini, int quantidade) {
+    public ItemPedido(Kombuskini kombuskini, int quantidade, double precoUnitario) {
         if (kombuskini == null) {
             throw new IllegalArgumentException("O produto não pode ser nulo.");
         }
@@ -13,6 +14,7 @@ public class ItemPedido {
         }
         this.kombuskini = kombuskini;
         this.quantidade = quantidade;
+        this.precoUnitario = precoUnitario;
     }
 
     public void adicionar(int n) {
@@ -35,7 +37,11 @@ public class ItemPedido {
     }
 
     public double getPrecoTotal() {
-        return kombuskini.getPreco() * quantidade;
+        return precoUnitario * quantidade;
+    }
+
+    public double getPrecoUnitario() {
+        return precoUnitario;
     }
 
     public Kombuskini getKombuskini() {

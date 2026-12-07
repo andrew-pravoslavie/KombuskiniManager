@@ -80,7 +80,7 @@ public class VendaController {
                 Pedido novo = vendaControl.abrirPedido(cliente);
                 AlertHelper.showInfo("Sucesso", null, "Pedido #" + novo.getId() + " aberto em Rascunho!");
                 recarregarDados();
-                boundary.getTblPedidos().getSelectionModel().select(novo);
+                selecionarPedido(novo.getId());
                 Platform.runLater(() -> boundary.getCmbProduto().requestFocus());
             } catch (Exception ex) {
                 AlertHelper.showError("Erro", "Erro ao abrir pedido", ex.getMessage());
@@ -125,7 +125,7 @@ public class VendaController {
                 
                 // Recarrega visual
                 recarregarDados();
-                boundary.getTblPedidos().getSelectionModel().select(completo);
+                selecionarPedido(completo.getId());
                 boundary.preencherDetalhes(completo);
             } catch (Exception ex) {
                 AlertHelper.showError("Erro", "Erro ao adicionar item", ex.getMessage());
@@ -145,7 +145,7 @@ public class VendaController {
                 vendaControl.registrarPedido(completo);
                 AlertHelper.showInfo("Sucesso", null, "Pedido registrado e estoque reservado!");
                 recarregarDados();
-                boundary.getTblPedidos().getSelectionModel().select(completo);
+                selecionarPedido(completo.getId());
             } catch (Exception ex) {
                 AlertHelper.showError("Erro", "Erro ao registrar pedido (estoque não foi alterado)", ex.getMessage());
             }
@@ -164,7 +164,7 @@ public class VendaController {
                 vendaControl.enviarPedido(completo);
                 AlertHelper.showInfo("Sucesso", null, "Pedido enviado!");
                 recarregarDados();
-                boundary.getTblPedidos().getSelectionModel().select(completo);
+                selecionarPedido(completo.getId());
             } catch (Exception ex) {
                 AlertHelper.showError("Erro", "Erro ao enviar pedido", ex.getMessage());
             }
@@ -183,7 +183,7 @@ public class VendaController {
                 vendaControl.finalizarPedido(completo);
                 AlertHelper.showInfo("Sucesso", null, "Pedido finalizado com sucesso!");
                 recarregarDados();
-                boundary.getTblPedidos().getSelectionModel().select(completo);
+                selecionarPedido(completo.getId());
             } catch (Exception ex) {
                 AlertHelper.showError("Erro", "Erro ao finalizar pedido", ex.getMessage());
             }
@@ -213,6 +213,15 @@ public class VendaController {
                 AlertHelper.showError("Erro", "Erro ao excluir pedido", ex.getMessage());
             }
         });
+    }
+
+    private void selecionarPedido(int id) {
+        for (Pedido p : observablePedidos) {
+            if (p.getId() == id) {
+                boundary.getTblPedidos().getSelectionModel().select(p);
+                return;
+            }
+        }
     }
 
     public void recarregarDados() {
