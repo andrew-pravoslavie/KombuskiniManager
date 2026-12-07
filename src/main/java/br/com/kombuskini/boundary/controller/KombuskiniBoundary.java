@@ -11,6 +11,8 @@ import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
+import java.util.Locale;
+
 public class KombuskiniBoundary extends BorderPane {
 
     private final TableView<Kombuskini> tblKombuskinis = new TableView<>();
@@ -48,6 +50,14 @@ public class KombuskiniBoundary extends BorderPane {
 
         TableColumn<Kombuskini, Double> colPreco = new TableColumn<>("Preço (R$)");
         colPreco.setCellValueFactory(data -> new SimpleDoubleProperty(data.getValue().getPreco()).asObject());
+        colPreco.setCellFactory(col -> new TableCell<>() {
+            @Override
+            protected void updateItem(Double valor, boolean vazio) {
+                super.updateItem(valor, vazio);
+                setText(vazio || valor == null ? null
+                        : String.format(Locale.forLanguageTag("pt-BR"), "%,.2f", valor));
+            }
+        });
         colPreco.setSortable(true);
 
         tblKombuskinis.getColumns().addAll(colId, colCor, colNos, colPreco);
@@ -172,7 +182,7 @@ public class KombuskiniBoundary extends BorderPane {
             txtQtdDivisoes.setText(String.valueOf(k.getQuantidadeDivisoes()));
             txtTipoCruz.setText(k.getTipoCruz() != null ? k.getTipoCruz() : "");
             chkTassel.setSelected(k.isHasTassel());
-            txtPreco.setText(String.valueOf(k.getPreco()));
+            txtPreco.setText(String.format(Locale.forLanguageTag("pt-BR"), "%.2f", k.getPreco()));
         }
     }
 }

@@ -99,14 +99,9 @@ public class ProdutoCrudController {
             throw new IllegalArgumentException("A cor é obrigatória.");
         }
 
-        double preco;
-        try {
-            preco = Double.parseDouble(boundary.getTxtPreco().getText());
-            if (preco <= 0) {
-                throw new IllegalArgumentException("O preço deve ser positivo.");
-            }
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Preço inválido.");
+        double preco = lerPreco(boundary.getTxtPreco().getText());
+        if (preco <= 0) {
+            throw new IllegalArgumentException("O preço deve ser positivo.");
         }
 
         int qtdNos;
@@ -142,6 +137,26 @@ public class ProdutoCrudController {
             observableList.setAll(todos);
         } catch (Exception e) {
             AlertHelper.showError("Erro", "Erro ao carregar dados dos produtos", e.getMessage());
+        }
+    }
+
+    private double lerPreco(String texto) {
+        if (texto == null || texto.isBlank()) {
+            throw new IllegalArgumentException("Preço inválido.");
+        }
+        String t = texto.trim();
+        if (t.contains(",")) {
+            // formato brasileiro: 1.234,50 -> 1234.50
+            t = t.replace(".", "").replace(",", ".");
+        }
+        try {
+            double valor = Double.parseDouble(t);
+            if (!Double.isFinite(valor)) {
+                throw new IllegalArgumentException("Preço inválido.");
+            }
+            return valor;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Preço inválido.");
         }
     }
 }

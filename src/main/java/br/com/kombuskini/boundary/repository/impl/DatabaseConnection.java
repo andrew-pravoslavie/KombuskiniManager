@@ -24,7 +24,8 @@ public class DatabaseConnection {
                 if (host == null || host.trim().isEmpty()) {
                     host = "localhost";
                 }
-                String url = "jdbc:mysql://" + host + ":3306/" + dbName + "?useTimezone=true&serverTimezone=UTC";
+                String url = "jdbc:mysql://" + host + ":3306/" + dbName
+                        + "?createDatabaseIfNotExist=true&serverTimezone=UTC";
 
                 connection = DriverManager.getConnection(url, user, password);
                 System.out.println("Conexão com o banco de dados '" + dbName + "' estabelecida com sucesso!");
